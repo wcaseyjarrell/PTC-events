@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTC Events · Peachtree City, GA</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080C14;
+  --surface: #0E1420;
+  --surface2: #141C2E;
+  --surface3: #1A2438;
+  --border: #1E2D45;
+  --border2: #243350;
+  --orange: #FF6B2B;
+  --orange-dim: #FF6B2B22;
+  --orange-mid: #FF6B2B55;
+  --orange-glow: 0 0 20px #FF6B2B44;
+  --text: #E8EFF8;
+  --text2: #7A93B4;
+  --text3: #3D5270;
+  --green: #00D085;
+  --font: 'Space Grotesk', sans-serif;
+  --font-display: 'Syne', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* HERO */
+.hero { padding: 52px 24px 44px; position: relative; overflow: hidden; border-bottom: 1px solid var(–border); }
+.hero-grid {
+position: absolute; inset: 0;
+background-image: linear-gradient(var(–border) 1px, transparent 1px), linear-gradient(90deg, var(–border) 1px, transparent 1px);
+background-size: 40px 40px; opacity: 0.3;
+mask-image: radial-gradient(ellipse 80% 100% at 50% 0%, black 30%, transparent 100%);
+}
+.hero-glow { position: absolute; top: -80px; left: 50%; transform: translateX(-50%); width: 600px; height: 300px; background: radial-gradient(ellipse, #FF6B2B18 0%, transparent 70%); pointer-events: none; }
+.hero-inner { max-width: 1000px; margin: 0 auto; position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(–orange-dim); border: 1px solid var(–orange-mid); border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: var(–orange); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 14px; }
+.hero-title { font-family: var(–font-display); font-size: clamp(30px,5vw,52px); font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; }
+.hero-title .accent { color: var(–orange); }
+.hero-sub { margin-top: 10px; font-size: 14px; color: var(–text2); }
+.hero-stats { display: flex; gap: 16px; flex-shrink: 0; }
+.stat { text-align: center; background: var(–surface2); border: 1px solid var(–border); border-radius: 12px; padding: 14px 20px; min-width: 80px; }
+.stat-num { font-family: var(–font-display); font-size: 28px; font-weight: 800; color: var(–orange); line-height: 1; }
+.stat-label { font-size: 10px; color: var(–text3); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px; }
+
+/* NAV */
+.nav { position: sticky; top: 0; z-index: 200; background: rgba(8,12,20,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(–border); }
+.nav-inner { max-width: 1000px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; }
+.tab { background: none; border: none; border-bottom: 2px solid transparent; padding: 14px 20px; font-family: var(–font); font-size: 13px; font-weight: 600; color: var(–text3); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+.tab.active { color: var(–orange); border-bottom-color: var(–orange); }
+.tab:hover:not(.active) { color: var(–text2); }
+.nav-right { margin-left: auto; }
+.search-wrap { position: relative; display: flex; align-items: center; }
+.search-wrap svg { position: absolute; left: 10px; color: var(–text3); pointer-events: none; }
+.search-input { background: var(–surface2); border: 1px solid var(–border); border-radius: 8px; padding: 7px 12px 7px 32px; font-family: var(–font); font-size: 13px; color: var(–text); outline: none; width: 190px; transition: all 0.2s; }
+.search-input::placeholder { color: var(–text3); }
+.search-input:focus { border-color: var(–orange); background: var(–surface3); }
+
+/* FILTERS */
+.filter-bar { max-width: 1000px; margin: 0 auto; padding: 12px 24px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(–border); }
+.pill { background: var(–surface2); border: 1px solid var(–border); border-radius: 6px; padding: 5px 14px; font-family: var(–font); font-size: 12px; font-weight: 500; color: var(–text2); cursor: pointer; transition: all 0.15s; }
+.pill:hover { border-color: var(–border2); color: var(–text); }
+.pill.active { background: var(–orange-dim); border-color: var(–orange-mid); color: var(–orange); font-weight: 600; }
+
+/* MAIN */
+.main { max-width: 1000px; margin: 0 auto; padding: 28px 24px 60px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* EVENT CARDS */
+.events-list { display: flex; flex-direction: column; gap: 6px; }
+.ecard { background: var(–surface); border: 1px solid var(–border); border-radius: 10px; cursor: pointer; transition: all 0.2s; overflow: hidden; }
+.ecard:hover { border-color: var(–border2); background: var(–surface2); }
+.ecard.open { border-color: var(–orange-mid); background: var(–surface2); }
+.ecard-main { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; }
+.ecard-emoji-col { display: flex; align-items: center; justify-content: center; font-size: 22px; padding: 18px 0 18px 18px; }
+.ecard-info { padding: 16px; }
+.ecard-title { font-family: var(–font-display); font-size: 15px; font-weight: 700; color: var(–text); margin-bottom: 5px; letter-spacing: -0.3px; }
+.ecard-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(–text2); }
+.ecard-meta-item { display: flex; align-items: center; gap: 4px; }
+.ecard-right { padding: 16px 18px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+.cat-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; border: 1px solid; white-space: nowrap; }
+.chevron { color: var(–text3); font-size: 12px; transition: transform 0.2s; }
+.ecard.open .chevron { transform: rotate(180deg); color: var(–orange); }
+.ecard-desc { display: none; padding: 14px 18px 18px 90px; font-size: 13px; color: var(–text2); line-height: 1.65; border-top: 1px solid var(–border); }
+.ecard.open .ecard-desc { display: block; }
+
+/* MAP */
+.map-layout { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+@media(max-width:680px){ .map-layout { grid-template-columns: 1fr; } }
+.map-canvas { background: var(–surface); border: 1px solid var(–border); border-radius: 12px; aspect-ratio: 4/3; position: relative; overflow: hidden; }
+.map-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-pin { position: absolute; transform: translate(-50%,-50%); cursor: pointer; z-index: 2; }
+.map-pin-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 2px 10px rgba(0,0,0,0.5); transition: all 0.2s; }
+.map-pin:hover .map-pin-dot, .map-pin.sel .map-pin-dot { width: 42px; height: 42px; font-size: 18px; border-color: rgba(255,255,255,0.4); }
+.map-pin-tip { position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%); background: var(–surface3); border: 1px solid var(–border2); color: var(–text); font-size: 10px; font-family: var(–font); font-weight: 600; padding: 3px 8px; border-radius: 4px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.map-pin:hover .map-pin-tip, .map-pin.sel .map-pin-tip { opacity: 1; }
+.map-sidebar { display: flex; flex-direction: column; gap: 6px; max-height: 440px; overflow-y: auto; }
+.mcard { background: var(–surface); border: 1px solid var(–border); border-left: 3px solid var(–cc,var(–orange)); border-radius: 8px; padding: 11px 14px; cursor: pointer; transition: all 0.15s; }
+.mcard:hover, .mcard.sel { background: var(–surface3); border-right-color: var(–orange); border-top-color: var(–orange); border-bottom-color: var(–orange); }
+.mcard-title { font-size: 13px; font-weight: 600; color: var(–text); margin-bottom: 3px; }
+.mcard-meta { font-size: 11px; color: var(–text2); }
+
+/* AI */
+.ai-shell { background: var(–surface); border: 1px solid var(–border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; height: 560px; }
+.ai-top { background: linear-gradient(135deg,var(–surface2),var(–surface3)); border-bottom: 1px solid var(–border); padding: 18px 22px; display: flex; align-items: center; gap: 14px; }
+.ai-top-icon { width: 44px; height: 44px; background: var(–orange-dim); border: 1px solid var(–orange-mid); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: var(–orange-glow); }
+.ai-top-title { font-family: var(–font-display); font-size: 16px; font-weight: 700; }
+.ai-top-sub { font-size: 11px; color: var(–text3); margin-top: 3px; display: flex; align-items: center; gap: 5px; }
+.online-dot { width: 6px; height: 6px; border-radius: 50%; background: var(–green); box-shadow: 0 0 6px var(–green); display: inline-block; }
+.ai-msgs { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.msg { max-width: 82%; padding: 11px 15px; font-size: 13.5px; line-height: 1.6; border-radius: 12px; }
+.msg.bot { align-self: flex-start; background: var(–surface2); border: 1px solid var(–border); color: var(–text); border-bottom-left-radius: 3px; }
+.msg.user { align-self: flex-end; background: var(–orange); color: white; border-bottom-right-radius: 3px; font-weight: 500; }
+.msg.typing { color: var(–text3); font-style: italic; }
+.quick-prompts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 14px; }
+.qp { background: var(–surface2); border: 1px solid var(–border); border-radius: 20px; padding: 5px 12px; font-size: 12px; font-weight: 500; color: var(–text2); cursor: pointer; transition: all 0.15s; font-family: var(–font); }
+.qp:hover { border-color: var(–orange-mid); color: var(–orange); background: var(–orange-dim); }
+.ai-bottom { padding: 14px 16px; border-top: 1px solid var(–border); display: flex; gap: 10px; }
+.ai-input { flex: 1; background: var(–surface2); border: 1px solid var(–border); border-radius: 8px; padding: 10px 14px; font-family: var(–font); font-size: 13px; color: var(–text); outline: none; transition: all 0.2s; }
+.ai-input::placeholder { color: var(–text3); }
+.ai-input:focus { border-color: var(–orange-mid); background: var(–surface3); }
+.ai-btn { background: var(–orange); border: none; border-radius: 8px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; transition: all 0.15s; flex-shrink: 0; }
+.ai-btn:hover { background: #e55a1f; box-shadow: var(–orange-glow); }
+.ai-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.empty { text-align: center; padding: 60px 24px; color: var(–text3); font-size: 14px; }
+.empty-icon { font-size: 36px; margin-bottom: 12px; }
+footer { border-top: 1px solid var(–border); padding: 20px 24px; text-align: center; font-size: 12px; color: var(–text3); }
+footer span { color: var(–orange); }
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🍑 Fayette County · Georgia</div>
+      <div class="hero-title">Peachtree City<br><span class="accent">Events</span></div>
+      <div class="hero-sub">Your guide to everything happening in the Golf Cart City</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" id="statCount">10</div><div class="stat-label">Events</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Categories</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-inner">
+    <button class="tab active" onclick="switchTab('listings',this)">▤ Listings</button>
+    <button class="tab" onclick="switchTab('map',this)">◎ Map</button>
+    <button class="tab" onclick="switchTab('ai',this)">✦ AI Guide</button>
+    <div class="nav-right">
+      <div class="search-wrap">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input class="search-input" id="searchInput" type="text" placeholder="Search events…" oninput="renderAll()">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="filter-bar" id="filterBar">
+  <button class="pill active" onclick="setCat('All',this)">All</button>
+  <button class="pill" onclick="setCat('Music',this)">🎵 Music</button>
+  <button class="pill" onclick="setCat('Community',this)">🤝 Community</button>
+  <button class="pill" onclick="setCat('Sports',this)">🏅 Sports</button>
+  <button class="pill" onclick="setCat('Arts',this)">🎨 Arts</button>
+  <button class="pill" onclick="setCat('Food',this)">🍽️ Food</button>
+  <button class="pill" onclick="setCat('Social',this)">🍺 Social</button>
+</div>
+
+<div class="main">
+  <div id="panel-listings" class="panel active">
+    <div class="events-list" id="listingsEl"></div>
+  </div>
+
+  <div id="panel-map" class="panel">
+    <div class="map-layout">
+      <div>
+        <div class="map-canvas" id="mapCanvas"></div>
+        <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:8px;">Click any pin to highlight · Approximate positions</p>
+      </div>
+      <div class="map-sidebar" id="mapSidebar"></div>
+    </div>
+  </div>
+
+  <div id="panel-ai" class="panel">
+    <div class="ai-shell">
+      <div class="ai-top">
+        <div class="ai-top-icon">🍑</div>
+        <div>
+          <div class="ai-top-title">PTC Events Assistant</div>
+          <div class="ai-top-sub"><span class="online-dot"></span> Powered by Claude · Knows all local events</div>
+        </div>
+      </div>
+      <div class="ai-msgs" id="aiMsgs">
+        <div class="msg bot">Hey neighbor! 👋 I'm your Peachtree City events guide. Ask me anything about what's happening around town.</div>
+      </div>
+      <div class="quick-prompts" id="quickPrompts">
+        <button class="qp" onclick="qpSend(this)">What's free this weekend?</button>
+        <button class="qp" onclick="qpSend(this)">Any events at The Fred?</button>
+        <button class="qp" onclick="qpSend(this)">Good for families?</button>
+        <button class="qp" onclick="qpSend(this)">What's happening in April?</button>
+      </div>
+      <div class="ai-bottom">
+        <input class="ai-input" id="aiInput" placeholder="Ask about PTC events…" onkeydown="if(event.key==='Enter')sendAI()">
+        <button class="ai-btn" id="aiBtn" onclick="sendAI()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>🍑 <span>Peachtree City Events</span> · Fayette County, Georgia · Built for the community</footer>
+
+<script>
+const CAT = {
+  Music:     {color:'#A855F7', bg:'#A855F722'},
+  Community: {color:'#00D085', bg:'#00D08522'},
+  Sports:    {color:'#FF6B2B', bg:'#FF6B2B22'},
+  Arts:      {color:'#EC4899', bg:'#EC489922'},
+  Food:      {color:'#F59E0B', bg:'#F59E0B22'},
+  Social:    {color:'#06B6D4', bg:'#06B6D422'},
+};
+
+const EVENTS = [
+  {id:1,  title:"Peachtree City Farmers Market", cat:"Community", date:"2026-03-28", time:"8:00 AM",  loc:"Drake Field, 101 Lexington Circle",                  desc:"Fresh local produce, honey, handmade goods and more from Fayette County growers and artisans. Open Saturdays and Wednesdays year-round — voted best farmers market outside Atlanta.", lat:33.3967, lng:-84.5694, e:"🍑"},
+  {id:2,  title:"Golf Cart Parade",               cat:"Community", date:"2026-03-29", time:"10:00 AM", loc:"The Avenue Peachtree City",                            desc:"Celebrate PTC's famous 90-mile golf cart path network. Decorate your cart and join neighbors for a festive community ride. A true PTC tradition.",                              lat:33.3945, lng:-84.5731, e:"🛺"},
+  {id:3,  title:"Live Music at The Fred",         cat:"Music",     date:"2026-04-02", time:"6:30 PM",  loc:"Frederick Brown Jr. Amphitheater, 201 McIntosh Trail", desc:"Free community concert night at PTC's beloved outdoor amphitheater nestled among Georgia pines. Gates open at 5:30 PM — bring a lawn chair or blanket.",                      lat:33.3912, lng:-84.5701, e:"🎸"},
+  {id:4,  title:"PTC Rotary Club 5K",             cat:"Sports",    date:"2026-04-05", time:"7:30 AM",  loc:"Lake Peachtree Trail Head",                           desc:"Part of the annual PTC Running Club & Rotary Grand Prix 5K Series. Run or walk the scenic cart paths around Lake Peachtree. All proceeds benefit local schools.",             lat:33.3921, lng:-84.5658, e:"🏃"},
+  {id:5,  title:"Taste of Peachtree City",        cat:"Food",      date:"2026-04-09", time:"11:00 AM", loc:"The Avenue Peachtree City",                            desc:"Sample dishes from local PTC restaurants in an outdoor festival setting. Family-friendly with live entertainment and craft vendor booths throughout the day.",                  lat:33.3945, lng:-84.5731, e:"🍽️"},
+  {id:6,  title:"Bill Engvall Live",              cat:"Music",     date:"2026-04-12", time:"6:30 PM",  loc:"Frederick Brown Jr. Amphitheater, 201 McIntosh Trail", desc:"Stand-up comedy legend Bill Engvall takes the stage at The Fred. Tickets available through AXS. One of PTC's signature entertainment nights of the spring season.",              lat:33.3912, lng:-84.5701, e:"🎤"},
+  {id:7,  title:"Trivia Night",                   cat:"Social",    date:"2026-04-15", time:"7:00 PM",  loc:"Line Creek Brewing Co.",                               desc:"Weekly trivia at Fayette County's first craft brewery. Teams of up to 6. Great local beers on tap and prizes for the top teams. No reservation needed.",                      lat:33.3962, lng:-84.5678, e:"🧠"},
+  {id:8,  title:"Earth Day Cleanup",              cat:"Community", date:"2026-04-22", time:"9:00 AM",  loc:"Lake Kedron Park",                                     desc:"Keep Peachtree City beautiful! Gloves and trash bags provided by the city. A great volunteer opportunity for families, scouts, and civic groups of all ages.",                 lat:33.4087, lng:-84.5633, e:"🌿"},
+  {id:9,  title:"Art in the Park",                cat:"Arts",      date:"2026-04-25", time:"10:00 AM", loc:"Drake Field",                                          desc:"Local artists display and sell original work in an open-air festival. Live painting demos, face painting for kids, and handmade crafts from across Fayette County.",           lat:33.3967, lng:-84.5694, e:"🎨"},
+  {id:10, title:"Youth Soccer Jamboree",          cat:"Sports",    date:"2026-05-03", time:"10:00 AM", loc:"McIntosh Trail Recreation Complex",                    desc:"Spring soccer showcase for ages 5–12. Come cheer on the next generation of PTC players. Food vendors and community booths on site.",                                           lat:33.3934, lng:-84.5715, e:"⚽"},
+];
+
+let activeCat='All', selectedId=null;
+const fmt = d => new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+
+function filtered(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  return EVENTS.filter(e=>{
+    const c=activeCat==='All'||e.cat===activeCat;
+    const s=!q||e.title.toLowerCase().includes(q)||e.loc.toLowerCase().includes(q)||e.cat.toLowerCase().includes(q);
+    return c&&s;
+  });
+}
+
+function setCat(cat,btn){
+  activeCat=cat;
+  document.querySelectorAll('.pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAll();
+}
+
+function switchTab(tab,btn){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+tab).classList.add('active');
+  document.getElementById('filterBar').style.display=tab==='ai'?'none':'flex';
+  if(tab==='map')renderMap();
+}
+
+function toggle(id){ selectedId=selectedId===id?null:id; renderAll(); }
+
+function renderListings(){
+  const el=document.getElementById('listingsEl');
+  const list=filtered();
+  document.getElementById('statCount').textContent=list.length;
+  if(!list.length){el.innerHTML='<div class="empty"><div class="empty-icon">🔍</div>No events match your search.</div>';return;}
+  el.innerHTML=list.map(e=>{
+    const c=CAT[e.cat]||{color:'#FF6B2B',bg:'#FF6B2B22'};
+    const open=selectedId===e.id;
+    return `<div class="ecard${open?' open':''}" onclick="toggle(${e.id})">
+      <div class="ecard-main">
+        <div class="ecard-emoji-col">${e.e}</div>
+        <div class="ecard-info">
+          <div class="ecard-title">${e.title}</div>
+          <div class="ecard-meta">
+            <span class="ecard-meta-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              ${fmt(e.date)}
+            </span>
+            <span class="ecard-meta-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              ${e.time}
+            </span>
+            <span class="ecard-meta-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              ${e.loc.split(',')[0]}
+            </span>
+          </div>
+        </div>
+        <div class="ecard-right">
+          <span class="cat-tag" style="color:${c.color};background:${c.bg};border-color:${c.color}44">${e.cat}</span>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="ecard-desc">${e.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderMap(){
+  const list=filtered();
+  const canvas=document.getElementById('mapCanvas');
+  const sidebar=document.getElementById('mapSidebar');
+  const lats=list.map(e=>e.lat),lngs=list.map(e=>e.lng);
+  const pad=0.005;
+  const minLat=Math.min(...lats)-pad,maxLat=Math.max(...lats)+pad;
+  const minLng=Math.min(...lngs)-pad,maxLng=Math.max(...lngs)+pad;
+  const proj=(lat,lng)=>({x:((lng-minLng)/(maxLng-minLng))*100,y:((maxLat-lat)/(maxLat-minLat))*100});
+
+  canvas.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none">
+    <defs><radialGradient id="mg" cx="50%" cy="50%"><stop offset="0%" stop-color="#0d1a12"/><stop offset="100%" stop-color="#080e0a"/></radialGradient></defs>
+    <rect width="100" height="100" fill="url(#mg)"/>
+    ${[20,40,60,80].map(p=>`<line x1="${p}" y1="0" x2="${p}" y2="100" stroke="#1E2D45" stroke-width="0.4"/><line x1="0" y1="${p}" x2="100" y2="${p}" stroke="#1E2D45" stroke-width="0.4"/>`).join('')}
+    <path d="M0 52 Q25 48 50 55 Q75 60 100 54" stroke="#1A3020" stroke-width="6" fill="none" opacity="0.8"/>
+    <path d="M22 0 L26 100" stroke="#1A3020" stroke-width="3" fill="none"/>
+    <path d="M68 0 L72 100" stroke="#1A3020" stroke-width="2.5" fill="none"/>
+    <ellipse cx="44" cy="57" rx="7" ry="5" fill="#0d1f12" opacity="0.8"/>
+    <text x="2" y="97" font-size="2.5" fill="#3D5270" font-family="monospace">PEACHTREE CITY · GA</text>
+  </svg>`;
+
+  list.forEach(e=>{
+    const {x,y}=proj(e.lat,e.lng);
+    const c=CAT[e.cat]?.color||'#FF6B2B';
+    const sel=selectedId===e.id;
+    const pin=document.createElement('div');
+    pin.className='map-pin'+(sel?' sel':'');
+    pin.style.left=x+'%'; pin.style.top=y+'%';
+    pin.innerHTML=`<div class="map-pin-dot" style="background:${c}28;border-color:${c}55;box-shadow:0 0 12px ${c}33">${e.e}</div><div class="map-pin-tip">${e.title}</div>`;
+    pin.onclick=()=>{selectedId=selectedId===e.id?null:e.id;renderMap();};
+    canvas.appendChild(pin);
+  });
+
+  sidebar.innerHTML=list.map(e=>{
+    const c=CAT[e.cat]?.color||'#FF6B2B';
+    const sel=selectedId===e.id;
+    return `<div class="mcard${sel?' sel':''}" style="--cc:${c}" onclick="selectedId=${sel?'null':e.id};renderMap()">
+      <div class="mcard-title">${e.e} ${e.title}</div>
+      <div class="mcard-meta">${fmt(e.date)} · ${e.loc.split(',')[0]}</div>
+    </div>`;
+  }).join('');
+}
+
+async function sendAI(text){
+  const input=document.getElementById('aiInput');
+  const msg=text||input.value.trim();
+  if(!msg)return;
+  input.value='';
+  document.getElementById('aiBtn').disabled=true;
+  document.getElementById('quickPrompts').style.display='none';
+  const msgs=document.getElementById('aiMsgs');
+  msgs.innerHTML+=`<div class="msg user">${msg}</div>`;
+  msgs.innerHTML+=`<div class="msg bot typing" id="aiTyping">Thinking…</div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+  const ctx=EVENTS.map(e=>`- ${e.title} (${e.cat}) on ${fmt(e.date)} at ${e.time}, ${e.loc}. ${e.desc}`).join('\n');
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:1000,
+        system:`You are a friendly, knowledgeable local guide for Peachtree City, Georgia — the famous "Golf Cart City" in Fayette County. Answer questions about upcoming local events:\n\n${ctx}\n\nBe warm, concise, helpful. Use local flavor. If asked about something not listed, say so and suggest peachtree-city.org or visitpeachtreecity.com.`,
+        messages:[{role:'user',content:msg}]
+      })
+    });
+    const data=await res.json();
+    const reply=data.content?.find(b=>b.type==='text')?.text||'Sorry, I had trouble responding. Try again!';
+    document.getElementById('aiTyping').remove();
+    msgs.innerHTML+=`<div class="msg bot">${reply.replace(/\n/g,'<br>')}</div>`;
+  }catch{
+    document.getElementById('aiTyping').remove();
+    msgs.innerHTML+=`<div class="msg bot">Oops — something went wrong. Please try again.</div>`;
+  }
+  document.getElementById('aiBtn').disabled=false;
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function qpSend(btn){sendAI(btn.textContent);}
+renderListings();
+</script>
+
+</body>
+</html>
